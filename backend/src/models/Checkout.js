@@ -1,0 +1,17 @@
+// backend/src/models/Checkout.js
+const mongoose = require('mongoose');
+
+const checkoutSchema = new mongoose.Schema({
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    cartItems: [
+        {
+            productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
+            quantity: { type: Number, default: 1 },
+        },
+    ],
+    totalAmount: { type: Number, required: true },
+    shippingAddress: { type: String, required: true },
+    createdAt: { type: Date, default: Date.now },
+});
+
+module.exports = mongoose.model('Checkout', checkoutSchema);
